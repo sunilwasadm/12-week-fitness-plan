@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15251f">
+<meta name="description" content="Your 12-week fat-loss and muscle-preservation plan.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>12-Week Fit Plan</title>
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--ink:#18231e;--muted:#68756e;--green:#1f684b;--green2:#e5f2ea;--line:#e2e8e2;--orange:#b66a22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#15251f;color:white;padding:22px 18px 18px;padding-top:calc(22px + env(safe-area-inset-top))}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b8d3c3;font-weight:700}
+h1{font-size:25px;line-height:1.15;margin:7px 0}header p{margin:7px 0 0;color:#d4e0d8;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;position:sticky;top:0;background:var(--bg);z-index:3}
+.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 14px;font-weight:650;color:var(--muted);white-space:nowrap}
+.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px;box-shadow:0 2px 8px #18231e08}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:12px 0 7px}
+.small{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}
+select,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);max-width:100%}
+select{width:100%}.weekgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.weekbtn{padding:9px 3px;border:1px solid var(--line);border-radius:9px;background:white;font-weight:700;color:var(--muted)}
+.weekbtn.active{background:var(--green2);border-color:var(--green);color:var(--green)}
+.day{border-top:1px solid var(--line);padding:12px 0}.day:first-of-type{border-top:0}
+.daytitle{font-weight:750}.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:var(--green2);color:var(--green);font-weight:700}
+.exercise{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #eff2ee}
+.exercise:last-child{border:0}.exercise input{margin-top:3px;accent-color:var(--green);width:18px;height:18px}
+.exercise label{flex:1}.exercise.done label{text-decoration:line-through;color:#8b968f}
+.meal{padding:9px 0;border-top:1px solid var(--line)}.meal:first-of-type{border:0}
+.meal strong{display:block}.metric{font-size:25px;font-weight:800}.progress{height:9px;background:#e7ece7;border-radius:20px;overflow:hidden;margin:9px 0}.progress>div{height:100%;background:var(--green);width:0}
+button.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:11px 14px;font-weight:700}
+button.secondary{background:white;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-weight:650}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{background:#fff7e9;border:1px solid #f1dfc2;border-radius:12px;padding:12px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:600px){main{padding-top:20px}.weekgrid{grid-template-columns:repeat(12,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">12-week training block</div><h1>Fit Plan</h1><p>Fat loss • Muscle preservation • Prediabetes-conscious habits</p></header>
+<main>
+<nav class="tabs" aria-label="App sections">
+<button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="schedule">Schedule</button><button class="tab" data-tab="nutrition">Nutrition</button><button class="tab" data-tab="progress">Progress</button>
+</nav>
+<section id="today" class="panel active">
+<div class="card">
+<div class="row"><div><div class="small">YOUR CURRENT PLAN</div><h2 id="todayHeading">Week 1 · Monday</h2></div><span class="tag" id="todayType">Legs + calves</span></div>
+<div class="row"><label class="small" for="todayWeek">Training week</label><select id="todayWeek" style="max-width:125px"></select></div>
+<div class="weekgrid" id="weekButtons"></div>
+<div class="progress"><div id="dailyProgress"></div></div><div class="small" id="progressText">0 of 0 tasks complete</div>
+</div>
+<div class="card"><h2>Today's session</h2><div id="todayExercises"></div></div>
+<div class="card"><h2>Daily habits</h2><div id="habits"></div></div>
+<div class="note">Use controlled form and finish most sets with 1–3 good reps still possible. If you feel unwell, dizzy, or unusually fatigued, stop and reassess.</div>
+</section>
+<section id="schedule" class="panel">
+<div class="card"><h2>12-week training calendar</h2><p class="small">Choose a week to see the full weekly split. The structure stays consistent while effort and cardio progress gradually.</p><select id="scheduleWeek"></select><div id="weeklySchedule"></div></div>
+<div class="card"><h2>Progression guide</h2><p><b>Weeks 1–4 · Build the base</b><br>Use manageable loads, 10–15 reps on most movements, learn technique and establish consistency.</p><p><b>Weeks 5–8 · Progressive overload</b><br>Use challenging but controlled loads. Main lifts generally 8–12 reps; accessories 10–15. Add weight or reps gradually.</p><p><b>Weeks 9–12 · Consolidate</b><br>Keep compound lifts challenging, accessories controlled. Avoid adding intensity if recovery or joints are struggling.</p><p class="small">Keep 1–3 reps in reserve on most sets. Do not train every set to failure.</p></div>
+</section>
+<section id="nutrition" class="panel">
+<div class="card"><h2>Starting nutrition targets</h2><div class="two"><div><div class="small">Calories (provisional)</div><div class="metric">2,200</div><div class="small">kcal/day starting estimate</div></div><div><div class="small">Protein (provisional)</div><div class="metric">180g</div><div class="small">daily target</div></div></div><p class="small">This is an initial estimate, not a medical prescription. It needs adjustment once sex, daily activity and medication status are confirmed. Track your 7-day average weight and adjust slowly.</p><h3>Simple plate guide</h3><p>½ plate non-starchy vegetables • ¼ lean protein • ¼ high-fiber carbohydrate. Prefer beans, lentils, oats, quinoa and whole grains; choose unsweetened drinks.</p></div>
+<div class="card"><h2>Example day of meals</h2>
+<div class="meal"><strong>Breakfast · Overnight oats</strong>40g rolled oats, 30g whey, 200ml unsweetened soy milk, 10g chia, 10g hemp hearts, 60g berries.</div>
+<div class="meal"><strong>Snack</strong>200g plain Greek yogurt and 15g almonds.</div>
+<div class="meal"><strong>Lunch · Chicken quinoa bowl</strong>150g cooked chicken, 120g cooked quinoa, broccoli/spinach and 1 tsp olive oil.</div>
+<div class="meal"><strong>Snack</strong>Small apple and one boiled egg; add Greek yogurt if needed to meet protein.</div>
+<div class="meal"><strong>Dinner</strong>150g salmon, 150g sweet potato and 200g broccoli/asparagus.</div>
+<div class="meal"><strong>Optional evening protein</strong>150g cottage cheese with a few berries, if hungry or short on protein.</div>
+<p class="small">Weights for meat, fish and grains are cooked; oats are dry. Portions and calories vary by brand and preparation.</p></div>
+<div class="card"><h2>Easy meal rotations</h2><p><b>Lunches:</b> chicken + quinoa + broccoli; turkey + brown rice + vegetables; tofu + quinoa + spinach; chickpeas + tofu + vegetables.</p><p><b>Dinners:</b> salmon + sweet potato + greens; chicken + cauliflower rice + lentils; white fish + brown rice + broccoli; turkey + roasted vegetables + chickpeas.</p><p class="small">No red meat is included. Aim for 30–35g fiber daily, increasing gradually, and drink water regularly.</p></div>
+<div class="card"><h2>Supplements</h2><p><b>Creatine monohydrate:</b> 3–5g daily, including rest days. Timing is flexible; no loading phase is needed.</p><p><b>Whey protein:</b> 25–30g when convenient to help reach your daily protein target.</p><p><b>BCAAs:</b> usually unnecessary when daily protein comes from complete sources such as whey, dairy, eggs, fish, poultry, tofu or soy.</p><p class="small">Check with your clinician before starting supplements if you have kidney disease or take medicines that affect kidney function. Supplements do not treat prediabetes.</p></div>
+</section>
+<section id="progress" class="panel">
+<div class="card"><h2>Progress check-in</h2><p class="small">Record once weekly under similar conditions, ideally in the morning.</p><div class="two"><label>Current weight (lb)<input id="weight" type="number" inputmode="decimal" placeholder="185"></label><label>Waist (in)<input id="waist" type="number" inputmode="decimal" placeholder="Optional"></label></div><div style="margin-top:12px"><label>Week<select id="logWeek"></select></label></div><button class="primary" id="saveLog" style="margin-top:12px">Save check-in</button><div id="logStatus" class="small" style="margin-top:8px"></div></div>
+<div class="card"><h2>Your check-in history</h2><div id="history" class="small">No check-ins saved yet.</div></div>
+<div class="card"><h2>12-week goal</h2><p>For a starting weight of 185 lb, a gradual 5–7% reduction is about 9–13 lb over time. A sensible pace is roughly 0.5–1 lb per week; muscle retention, energy and consistency matter more than rapid loss.</p></div>
+</section>
+<footer>Personal training companion · Keep your clinician informed about your prediabetes and exercise plan.</footer>
+</main>
+<script>
+const split=[
+{name:"Monday",type:"Legs + calves",ex:["Leg press — 4 × 10–12","Squat or goblet squat — 3 × 8–10","Romanian deadlift — 3 × 10–12","Leg extension — 3 × 12–15","Lying leg curl — 3 × 12","Calf raises — 4 × 15"]},
+{name:"Tuesday",type:"Chest + triceps",ex:["Incline dumbbell press — 4 × 10","Flat bench press — 3 × 10","Cable fly — 3 × 12","Machine chest press — 3 × 12","Triceps pushdown — 3 × 12","Overhead triceps extension — 3 × 12"]},
+{name:"Wednesday",type:"Active recovery",ex:["Walk or cycle — 30–40 min, conversational pace","Mobility — 10 min"]},
+{name:"Thursday",type:"Back + biceps",ex:["Lat pulldown — 4 × 10–12","Seated cable row — 3 × 10","Chest-supported row — 3 × 10","Straight-arm pulldown — 3 × 12","EZ-bar curl — 3 × 10","Hammer curl — 3 × 12"]},
+{name:"Friday",type:"Shoulders + abs",ex:["Shoulder press — 4 × 10","Lateral raise — 4 × 12","Rear-delt fly — 3 × 12","Face pull — 3 × 15","Cable crunch — 3 × 15","Plank — 3 × 45 sec"]},
+{name:"Saturday",type:"Conditioning + weak point",ex:["Incline treadmill or elliptical — weekly cardio target","Choose one lagging muscle group: 2–3 exercises × 2–3 sets","Easy cooldown — 5 min"]},
+{name:"Sunday",type:"Rest",ex:["Rest and recover","Optional easy walk and gentle mobility"]}
+];
+const cardio=[120,135,150,150,165,180,180,180,180,180,180,180];
+const habits=["Protein with each main meal","10–15 minute walk after one or more meals","Drink water regularly","Sleep routine: aim for 7–9 hours","Take creatine 3–5g (if using)"];
+let selectedWeek=1, selectedDay=0;
+const $=id=>document.getElementById(id);
+const key=(w,d)=>`w${w}d${d}`;
+function load(){try{return JSON.parse(localStorage.getItem("fitplan_v1")||"{}")}catch(e){return {}}}
+function save(data){localStorage.setItem("fitplan_v1",JSON.stringify(data))}
+function tasksFor(w,d){let ex=split[d].ex.slice();if(d===5)ex[0]=`Cardio — ${cardio[w-1]} min weekly target (split across sessions)`;return ex}
+function initSelect(id){for(let i=1;i<=12;i++){let o=document.createElement("option");o.value=i;o.textContent=`Week ${i}`;$(id).append(o)}}
+function renderToday(){
+ $("todayWeek").value=selectedWeek;$("todayHeading").textContent=`Week ${selectedWeek} · ${split[selectedDay].name}`;$("todayType").textContent=split[selectedDay].type;
+ $("weekButtons").innerHTML="";split.forEach((d,i)=>{let b=document.createElement("button");b.className="weekbtn"+(i===selectedDay?" active":"");b.textContent=d.name.slice(0,3);b.onclick=()=>{selectedDay=i;renderToday()};$("weekButtons").append(b)});
+ let data=load(),done=data[key(selectedWeek,selectedDay)]||{};let tasks=tasksFor(selectedWeek,selectedDay);$("todayExercises").innerHTML="";
+ tasks.forEach((t,i)=>addCheck($("todayExercises"),t,!!done["e"+i],v=>{let x=load();x[key(selectedWeek,selectedDay)]??={};x[key(selectedWeek,selectedDay)]["e"+i]=v;save(x);renderToday()}));
+ $("habits").innerHTML="";habits.forEach((t,i)=>addCheck($("habits"),t,!!done["h"+i],v=>{let x=load();x[key(selectedWeek,selectedDay)]??={};x[key(selectedWeek,selectedDay)]["h"+i]=v;save(x);renderToday()}));
+ let total=tasks.length+habits.length,completed=[...tasks.map((_,i)=>done["e"+i]),...habits.map((_,i)=>done["h"+i])].filter(Boolean).length;
+ $("dailyProgress").style.width=(completed/total*100)+"%";$("progressText").textContent=`${completed} of ${total} tasks complete`;
+}
+function addCheck(parent,label,checked,onchange){let div=document.createElement("div");div.className="exercise"+(checked?" done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.onchange=()=>onchange(cb.checked);let l=document.createElement("label");l.textContent=label;div.append(cb,l);parent.append(div)}
+function renderSchedule(){let w=+$("scheduleWeek").value||1;$("weeklySchedule").innerHTML="";split.forEach((d,i)=>{let div=document.createElement("div");div.className="day";let title=document.createElement("div");title.className="row";title.innerHTML=`<span class="daytitle">${d.name}</span><span class="tag">${d.type}</span>`;div.append(title);let ul=document.createElement("div");tasksFor(w,i).forEach(t=>{let p=document.createElement("div");p.className="small";p.style.padding="4px 0";p.textContent="• "+t;ul.append(p)});div.append(ul);$("weeklySchedule").append(div)});let p=document.createElement("p");p.className="small";p.textContent=`Cardio target: approximately ${cardio[w-1]} minutes this week. Accumulate it in manageable sessions; brisk walking counts.`;$("weeklySchedule").append(p)}
+function renderHistory(){let logs=load().logs||{};let entries=Object.keys(logs).sort((a,b)=>+a-+b);$("history").innerHTML=entries.length?entries.map(w=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Week ${w}</b><span>${logs[w].weight||"—"} lb · waist ${logs[w].waist||"—"} in</span></div>`).join(""):"No check-ins saved yet."}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")});
+["todayWeek","scheduleWeek","logWeek"].forEach(initSelect);
+$("todayWeek").onchange=()=>{selectedWeek=+$("todayWeek").value;renderToday()};
+$("scheduleWeek").onchange=renderSchedule;
+$("saveLog").onclick=()=>{let x=load();x.logs??={};x.logs[$("logWeek").value]={weight:$("weight").value,waist:$("waist").value};save(x);$("logStatus").textContent="Check-in saved on this device.";renderHistory()};
+renderToday();renderSchedule();renderHistory();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

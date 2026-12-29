@@ -1,0 +1,10 @@
+{
+  "name": "12-Week Fit Plan",
+  "short_name": "Fit Plan",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#15251f",
+  "description": "12-week fat-loss and muscle-preservation training companion",
+  "icons": []
+}
