@@ -120,5 +120,228 @@ $("scheduleWeek").onchange=renderSchedule;
 $("saveLog").onclick=()=>{let x=load();x.logs??={};x.logs[$("logWeek").value]={weight:$("weight").value,waist:$("waist").value};save(x);$("logStatus").textContent="Check-in saved on this device.";renderHistory()};
 renderToday();renderSchedule();renderHistory();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+/* ===== FITNESS APP UPGRADES ===== */
+(function () {
+  const style = document.createElement("style");
+  style.textContent = `
+    .upgrade-box{background:#f8faf8;border:1px solid #e2e8e2;
+      border-radius:12px;padding:12px;margin:10px 0}
+    .upgrade-box input{width:85px;margin:4px}
+    .exercise-tools{display:flex;gap:8px;flex-wrap:wrap;
+      align-items:center;margin:6px 0 10px 28px}
+    .exercise-tools a{font-size:12px;color:#1f684b}
+    .exercise-tools input{width:76px;padding:6px;font-size:13px}
+    .timer-display{font-size:32px;font-weight:800;margin:10px 0}
+    .chart-row{display:grid;grid-template-columns:55px 1fr 35px;
+      gap:8px;align-items:center;margin:9px 0;font-size:12px}
+    .chart-bar{height:13px;background:#e5ece6;border-radius:10px;overflow:hidden}
+    .chart-bar div{height:100%;background:#1f684b;border-radius:10px}
+  `;
+  document.head.appendChild(style);
+
+  // Timer interface
+  const sessionCard = document.querySelector("#todayExercises").parentElement;
+  const timerBox = document.createElement("div");
+  timerBox.className = "upgrade-box";
+  timerBox.innerHTML = `
+    <b>Workout / Rest Timer</b>
+    <div class="timer-display" id="fitTimer">01:30</div>
+    <div>
+      <button class="primary" id="fitStart">Start</button>
+      <button class="secondary" id="fitPause">Pause</button>
+      <button class="secondary" id="fitReset">Reset</button>
+    </div>
+    <p class="small">Choose a timer duration:</p>
+    <button class="secondary" data-seconds="60">60 sec</button>
+    <button class="secondary" data-seconds="90">90 sec</button>
+    <button class="secondary" data-seconds="120">120 sec</button>
+    <button class="secondary" data-seconds="180">3 min</button>
+  `;
+  sessionCard.appendChild(timerBox);
+
+  let remaining = 90;
+  let timerInterval = null;
+
+  function showTimer() {
+    const m = Math.floor(remaining / 60);
+    const s = remaining % 60;
+    document.getElementById("fitTimer").textContent =
+      String(m).padStart(2, "0") + ":" +
+      String(s).padStart(2, "0");
+  }
+
+  document.getElementById("fitStart").onclick = function () {
+    if (timerInterval) return;
+    timerInterval = setInterval(function () {
+      remaining--;
+      showTimer();
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("fitTimer").textContent = "DONE!";
+        try { navigator.vibrate?.([200, 100, 200]); } catch(e) {}
+      }
+    }, 1000);
+  };
+
+  document.getElementById("fitPause").onclick = function () {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  };
+
+  document.getElementById("fitReset").onclick = function () {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    remaining = 90;
+    showTimer();
+  };
+
+  timerBox.querySelectorAll("[data-seconds]").forEach(function (b) {
+    b.onclick = function () {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      remaining = Number(b.dataset.seconds);
+      showTimer();
+    };
+  });
+
+  // Preserve the original renderer and add exercise tools
+  const originalRenderToday = renderToday;
+
+  renderToday = function () {
+    originalRenderToday();
+
+    const saved = load();
+    saved.exerciseLogs = saved.exerciseLogs || {};
+
+    document.querySelectorAll("#todayExercises .exercise")
+      .forEach(function (item, index) {
+        const label = item.querySelector("label");
+        if (!label) return;
+
+        const exerciseName = label.textContent;
+        const logKey = `w${selectedWeek}d${selectedDay}e${index}`;
+        const previous = saved.exerciseLogs[logKey] || {};
+
+        const tools = document.createElement("div");
+        tools.className = "exercise-tools";
+
+        const link = document.createElement("a");
+        link.href = "https://www.youtube.com/results?search_query=" +
+          encodeURIComponent(exerciseName + " exercise demonstration");
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "▶ Watch demonstration";
+
+        const weight = document.createElement("input");
+        weight.type = "number";
+        weight.step = "0.5";
+        weight.placeholder = "Weight lb";
+        weight.value = previous.weight || "";
+
+        const reps = document.createElement("input");
+        reps.type = "number";
+        reps.placeholder = "Reps";
+        reps.value = previous.reps || "";
+
+        const status = document.createElement("span");
+        status.className = "small";
+
+        function saveExercise() {
+          const data = load();
+          data.exerciseLogs = data.exerciseLogs || {};
+          data.exerciseLogs[logKey] = {
+            weight: weight.value,
+            reps: reps.value
+          };
+          save(data);
+          status.textContent = "Saved";
+        }
+
+        weight.onchange = saveExercise;
+        reps.onchange = saveExercise;
+
+        tools.append(link, weight, reps, status);
+        item.appendChild(tools);
+      });
+  };
+
+  // Weekly completion dashboard
+  const progressSection = document.getElementById("progress");
+  const dashboard = document.createElement("div");
+  dashboard.className = "card";
+  dashboard.innerHTML = `
+    <h2>12-Week Activity Dashboard</h2>
+    <p class="small">Completed workout and habit tasks by week.</p>
+    <div id="weeklyChart"></div>
+    <div id="weeklySummary" class="small"></div>
+  `;
+  progressSection.insertBefore(dashboard, progressSection.children[1]);
+
+  function renderDashboard() {
+    const data = load();
+    const chart = document.getElementById("weeklyChart");
+    let totalDone = 0;
+    let totalTasks = 0;
+    let html = "";
+
+    for (let w = 1; w <= 12; w++) {
+      let done = 0;
+      let count = 0;
+
+      for (let d = 0; d < 7; d++) {
+        const day = data[key(w, d)] || {};
+        const tasks = tasksFor(w, d);
+        count += tasks.length + habits.length;
+
+        tasks.forEach((_, i) => {
+          if (day["e" + i]) done++;
+        });
+
+        habits.forEach((_, i) => {
+          if (day["h" + i]) done++;
+        });
+      }
+
+      totalDone += done;
+      totalTasks += count;
+
+      const percent = Math.round(done / count * 100);
+
+      html += `
+        <div class="chart-row">
+          <span>Week ${w}</span>
+          <div class="chart-bar">
+            <div style="width:${percent}%"></div>
+          </div>
+          <b>${percent}%</b>
+        </div>
+      `;
+    }
+
+    chart.innerHTML = html;
+
+    const average = totalTasks
+      ? Math.round(totalDone / totalTasks * 100)
+      : 0;
+
+    document.getElementById("weeklySummary").textContent =
+      `${totalDone} of ${totalTasks} tasks completed · ` +
+      `${average}% overall completion`;
+  }
+
+  // Refresh dashboard when Progress is opened
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      if (tab.dataset.tab === "progress") renderDashboard();
+    });
+  });
+
+  // Refresh today's exercise tools
+  renderToday();
+  renderDashboard();
+})();
+
 </script>
 </body></html>
