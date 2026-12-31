@@ -3,447 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#15251f">
-<meta name="description" content="Your 12-week fat-loss and muscle-preservation plan.">
-<link rel="manifest" href="manifest.webmanifest">
-<title>12-Week Fit Plan</title>
+<meta name="theme-color" content="#10120f">
+<meta name="description" content="Your personal 12-week strength and fitness plan.">
+<title>FIT / 12 — Training</title>
 <style>
-
-:root {
-  color-scheme: dark;
-  --bg: #0b100f;
-  --card: #151d1a;
-  --card2: #1b2621;
-  --ink: #f1f7f3;
-  --muted: #91a39a;
-  --green: #39d98a;
-  --green2: #183b2b;
-  --line: #293a32;
-  --orange: #f0ad58;
-  --radius: 18px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(ellipse at top left, #173326 0%, transparent 38%),
-    var(--bg);
-  color: var(--ink);
-  font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  background: linear-gradient(135deg, #142a20, #101815 75%);
-  color: white;
-  padding: 28px 20px 25px;
-  padding-top: calc(28px + env(safe-area-inset-top));
-  border-bottom: 1px solid #294536;
-}
-
-header .eyebrow {
-  font-size: 11px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--green);
-  font-weight: 800;
-}
-
-h1 {
-  font-size: clamp(27px, 5vw, 36px);
-  line-height: 1.12;
-  letter-spacing: -.8px;
-  margin: 9px 0;
-  font-weight: 850;
-}
-
-header p {
-  margin: 8px 0 0;
-  color: #b8c9bf;
-  font-size: 13px;
-}
-
-main {
-  max-width: 820px;
-  margin: auto;
-  padding: 18px 15px 100px;
-}
-
-.tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 5px 2px 15px;
-  position: sticky;
-  top: 0;
-  background: rgba(11, 16, 15, .94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  z-index: 5;
-  scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.tab {
-  flex: 0 0 auto;
-  border: 1px solid var(--line);
-  background: #151d1a;
-  border-radius: 999px;
-  padding: 10px 17px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-  white-space: nowrap;
-  transition: .2s ease;
-}
-
-.tab.active {
-  background: var(--green);
-  color: #07150e;
-  border-color: var(--green);
-  box-shadow: 0 4px 18px #39d98a30;
-}
-
-.panel {
-  display: none;
-}
-
-.panel.active {
-  display: block;
-  animation: panelIn .25s ease;
-}
-
-@keyframes panelIn {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.card {
-  background: linear-gradient(145deg, #19231e, #131b17);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px;
-  margin: 0 0 14px;
-  box-shadow: 0 8px 25px #00000020;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: center;
-}
-
-h2 {
-  font-size: 19px;
-  letter-spacing: -.3px;
-  margin: 0 0 12px;
-  font-weight: 800;
-}
-
-h3 {
-  font-size: 15px;
-  margin: 15px 0 8px;
-  font-weight: 750;
-}
-
-.small {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-select,
-input,
-textarea {
-  font: inherit;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 11px 12px;
-  background: #101714;
-  color: var(--ink);
-  max-width: 100%;
-}
-
-select {
-  width: 100%;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 2px solid #39d98a70;
-  border-color: var(--green);
-}
-
-.weekgrid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 7px;
-  margin: 12px 0;
-}
-
-.weekbtn {
-  padding: 10px 3px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #101714;
-  font-weight: 750;
-  color: var(--muted);
-}
-
-.weekbtn.active {
-  background: var(--green2);
-  border-color: var(--green);
-  color: var(--green);
-}
-
-.day {
-  border-top: 1px solid var(--line);
-  padding: 14px 0;
-}
-
-.day:first-of-type {
-  border-top: 0;
-}
-
-.daytitle {
-  font-weight: 800;
-}
-
-.tag {
-  font-size: 11px;
-  border-radius: 999px;
-  padding: 5px 10px;
-  background: var(--green2);
-  color: var(--green);
-  font-weight: 800;
-}
-
-.exercise {
-  display: flex;
-  gap: 11px;
-  align-items: flex-start;
-  padding: 11px 0;
-  border-bottom: 1px solid #26342d;
-}
-
-.exercise:last-child {
-  border: 0;
-}
-
-.exercise input {
-  margin-top: 3px;
-  accent-color: var(--green);
-  width: 19px;
-  height: 19px;
-}
-
-.exercise label {
-  flex: 1;
-}
-
-.exercise.done label {
-  text-decoration: line-through;
-  color: #718078;
-}
-
-.meal {
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-}
-
-.meal:first-of-type {
-  border: 0;
-}
-
-.meal strong {
-  display: block;
-  color: var(--ink);
-}
-
-.metric {
-  font-size: 29px;
-  font-weight: 850;
-  letter-spacing: -.7px;
-  color: var(--green);
-}
-
-.progress {
-  height: 10px;
-  background: #26342d;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 10px 0;
-}
-
-.progress > div {
-  height: 100%;
-  background: linear-gradient(90deg, #20b96c, #58efa2);
-  width: 0;
-  border-radius: 20px;
-  transition: width .4s ease;
-}
-
-button.primary {
-  background: linear-gradient(135deg, #48e99a, #25bd72);
-  color: #07150e;
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 17px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 4px 16px #39d98a25;
-}
-
-button.secondary {
-  background: #202c26;
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 11px 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(.98);
-}
-
-.two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.note {
-  background: #302619;
-  border: 1px solid #66502f;
-  color: #f2d7ae;
-  border-radius: 14px;
-  padding: 13px;
-  font-size: 13px;
-}
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  padding: 24px;
-}
-
-/* Exercise logging and timer */
-.exercise-tools,
-.upgrade-box {
-  background: #19251f !important;
-  border: 1px solid #30483a !important;
-  border-radius: 14px !important;
-  padding: 14px !important;
-  color: var(--ink) !important;
-}
-
-.timer-display {
-  color: var(--green) !important;
-  font-size: 38px !important;
-  font-weight: 850 !important;
-  letter-spacing: 1px;
-}
-
-.chart-row {
-  color: var(--ink) !important;
-}
-
-.chart-bar {
-  background: linear-gradient(90deg, #20b96c, #58efa2) !important;
-  border-radius: 999px !important;
-}
-
-@media (min-width: 600px) {
-  main {
-    padding-top: 24px;
-  }
-
-  .weekgrid {
-    grid-template-columns: repeat(12, 1fr);
-  }
-
-  .card {
-    padding: 21px;
-  }
-}
-
-@media (max-width: 420px) {
-  main {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .card {
-    padding: 15px;
-  }
-
-  .two {
-    gap: 8px;
-  }
-}
+:root{color-scheme:dark;--bg:#0d100d;--surface:#171b17;--surface2:#20251f;--ink:#f4f7f0;--muted:#929b8e;--line:#30382e;--lime:#c6ff00;--lime2:#a9dc00;--orange:#ff9b45;--red:#ff6262;--shadow:0 14px 35px #0005;--radius:22px}
+:root.light{color-scheme:light;--bg:#f3f5ef;--surface:#fff;--surface2:#edf1e8;--ink:#171c14;--muted:#687263;--line:#dce3d5;--lime:#9acb00;--lime2:#7da800;--shadow:0 12px 30px #27351a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}header{padding:calc(18px + env(safe-area-inset-top)) 20px 16px;max-width:900px;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--lime)}.header-actions{display:flex;gap:8px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);font-size:18px}.greeting{margin:24px 0 4px;color:var(--muted);font-size:13px}.hero-title{font-size:clamp(29px,7vw,42px);line-height:1.06;letter-spacing:-1.6px;margin:0;font-weight:850}.hero-title span{color:var(--lime)}.subline{color:var(--muted);font-size:13px;margin:9px 0 0}
+main{max-width:900px;margin:auto;padding:4px 16px 24px}.screen{display:none}.screen.active{display:block;animation:enter .22s ease}@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 2px 12px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.4px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}.card.dark{background:linear-gradient(145deg,#20291d,#121712);border-color:#36442b}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted,.small{color:var(--muted)}.small{font-size:12px}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 10px;background:var(--surface2);font-size:11px;font-weight:750;color:var(--muted)}.pill.lime{background:#c6ff001b;color:var(--lime)}.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block}
+.hero-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#202b19,#121812 70%);border:1px solid #3b4b2c;border-radius:26px;padding:19px;margin-bottom:14px}.hero-card:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;border:1px solid #c6ff0017;right:-70px;top:-85px;box-shadow:0 0 0 22px #c6ff0008,0 0 0 45px #c6ff0005}.hero-card h2{font-size:22px;margin:5px 0}.hero-card p{font-size:12px;color:#b3bda9;margin:0}
+.hero-grid{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:15px;margin-top:17px}.ring{width:116px;height:116px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke:#35412e;stroke-width:8}.ring circle.progress-ring{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset .35s}.ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring-center strong{font-size:25px;line-height:1}.ring-center span{font-size:10px;color:#aeb9a4;margin-top:5px}.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero-stat{background:#ffffff0b;border:1px solid #ffffff12;border-radius:14px;padding:11px}.hero-stat strong{display:block;font-size:20px}.hero-stat span{font-size:10px;color:#aeb9a4}
+.btn{border:0;border-radius:13px;padding:12px 16px;font-weight:850;font-size:13px}.btn.lime{background:var(--lime);color:#10150a}.btn.dark{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}.btn.full{width:100%}.btn:active,.icon-btn:active{transform:scale(.98)}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}.quick .qtop{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.quick strong{display:block;font-size:23px;margin-top:7px}.quick em{font-style:normal;color:var(--lime);font-size:11px}
+.exercise-card{display:grid;grid-template-columns:58px 1fr auto;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.exercise-card:last-child{border:0}.exercise-thumb{width:58px;height:58px;border-radius:14px;background:linear-gradient(145deg,#333d2c,#171d16);display:grid;place-items:center;font-size:23px}.exercise-name{font-weight:800;font-size:13px}.exercise-meta{font-size:11px;color:var(--muted);margin-top:3px}.check{width:27px;height:27px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--lime);font-weight:900}.check.done{background:var(--lime);color:#111;border-color:var(--lime)}
+.timer-card{background:#141a12;border:1px solid #3c4a2d;border-radius:22px;padding:17px;margin:13px 0}.timer-number{font-size:clamp(34px,9vw,48px);font-weight:900;letter-spacing:1px;color:var(--lime);font-variant-numeric:tabular-nums;line-height:1.2;margin:7px 0 12px}.timer-actions{display:flex;gap:8px;flex-wrap:wrap}.timer-actions .btn{flex:1;min-width:90px}.timer-label{font-size:11px;color:#aeb9a4}
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:13px 0}.day-chip{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 2px;text-align:center;color:var(--muted);font-size:10px}.day-chip strong{display:block;color:var(--ink);font-size:13px;margin-bottom:5px}.day-chip.active{background:#c6ff001b;border-color:var(--lime);color:var(--lime)}.day-chip.active strong{color:var(--lime)}.day-chip .mini-dot{display:block;width:5px;height:5px;background:var(--lime);border-radius:50%;margin:5px auto 0}
+.progress-track{height:7px;background:var(--surface2);border-radius:20px;overflow:hidden;margin:10px 0}.progress-track span{display:block;height:100%;background:var(--lime);border-radius:20px}
+select,input{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:10px;max-width:100%}input{width:100%}label{font-size:12px;color:var(--muted);display:block}label input,label select{display:block;margin-top:5px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.macro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.macro{background:var(--surface2);border-radius:15px;padding:12px}.macro strong{font-size:20px;display:block}.macro span{font-size:10px;color:var(--muted)}
+.meal{padding:13px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.meal strong{font-size:13px}.meal p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.chart{height:150px;display:flex;align-items:end;gap:8px;padding:12px 2px 0}.chart-col{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;height:100%}.chart-bar{width:100%;max-width:25px;background:linear-gradient(0deg,#8fbd00,var(--lime));border-radius:7px 7px 3px 3px;min-height:3px}.chart-col span{font-size:9px;color:var(--muted)}
+.list-row{padding:12px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border:0}
+.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#111611ed;border-top:1px solid #30382e;backdrop-filter:blur(18px);display:grid;grid-template-columns:repeat(5,1fr)}.nav-item{border:0;background:transparent;color:#859080;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:750;padding:5px 2px}.nav-item .nav-icon{font-size:19px;line-height:1.2}.nav-item.active{color:var(--lime)}.nav-item.active .nav-icon{filter:drop-shadow(0 0 5px #c6ff0080)}
+@media(min-width:650px){main{padding-left:22px;padding-right:22px}.home-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.home-columns .card{height:100%}.bottom-nav{max-width:600px;left:50%;right:auto;transform:translateX(-50%);bottom:12px;border:1px solid var(--line);border-radius:22px;padding:9px 15px;box-shadow:var(--shadow)}}
+@media(max-width:380px){.hero-grid{grid-template-columns:100px 1fr;gap:10px}.ring{width:98px;height:98px}.hero-stat strong{font-size:17px}.card{padding:14px}}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">12-week training block</div><h1>Fit Plan</h1><p>Fat loss • Muscle preservation • Prediabetes-conscious habits</p></header>
+<header>
+ <div class="topline"><div class="brand">FIT / 12 <span style="color:var(--muted)">· TRAINING SYSTEM</span></div><div class="header-actions"><button class="icon-btn" id="themeToggle" aria-label="Toggle appearance">☼</button></div></div>
+ <p class="greeting" id="greeting">YOUR TRAINING, YOUR PACE</p>
+ <h1 class="hero-title">BUILD <span>STRONG.</span><br>STAY CONSISTENT.</h1>
+ <p class="subline">12-week strength · conditioning · nutrition</p>
+</header>
 <main>
-<nav class="tabs" aria-label="App sections">
-<button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="schedule">Schedule</button><button class="tab" data-tab="nutrition">Nutrition</button><button class="tab" data-tab="progress">Progress</button>
-</nav>
-<section id="today" class="panel active">
-<div class="card">
-<div class="row"><div><div class="small">YOUR CURRENT PLAN</div><h2 id="todayHeading">Week 1 · Monday</h2></div><span class="tag" id="todayType">Legs + calves</span></div>
-<div class="row"><label class="small" for="todayWeek">Training week</label><select id="todayWeek" style="max-width:125px"></select></div>
-<div class="weekgrid" id="weekButtons"></div>
-<div class="progress"><div id="dailyProgress"></div></div><div class="small" id="progressText">0 of 0 tasks complete</div>
-</div>
-<div class="card"><h2>Today's session</h2><div id="todayExercises"></div></div>
-<div class="card"><h2>Daily habits</h2><div id="habits"></div></div>
-<div class="note">Use controlled form and finish most sets with 1–3 good reps still possible. If you feel unwell, dizzy, or unusually fatigued, stop and reassess.</div>
+<section id="home" class="screen active">
+ <div class="hero-card">
+  <div class="row"><span class="eyebrow" style="color:var(--lime)">TODAY'S TRAINING</span><span class="pill lime" id="homeWeekPill">WEEK 1</span></div>
+  <h2 id="homeWorkoutName">Legs + calves</h2><p id="homeWorkoutDesc">Build strength with controlled, quality reps.</p>
+  <div class="hero-grid">
+   <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="progress-ring" id="homeRing" cx="60" cy="60" r="50"/></svg><div class="ring-center"><strong id="homePercent">0%</strong><span>COMPLETE</span></div></div>
+   <div class="hero-stats"><div class="hero-stat"><strong id="homeDone">0/6</strong><span>EXERCISES</span></div><div class="hero-stat"><strong id="homeDuration">60m</strong><span>SESSION GOAL</span></div><div class="hero-stat"><strong id="homeStreak">0</strong><span>DAY STREAK</span></div><div class="hero-stat"><strong>12</strong><span>WEEK PLAN</span></div></div>
+  </div>
+  <button class="btn lime full" style="margin-top:17px" onclick="showScreen('workout')">OPEN TODAY'S WORKOUT →</button>
+ </div>
+ <div class="section-head"><div><h2>Your week</h2><p>Training rhythm at a glance</p></div><span class="pill" id="weekProgressPill">0% done</span></div>
+ <div class="card"><div class="week-strip" id="homeWeekStrip"></div><div class="row"><span class="small">Weekly completion</span><strong id="weekCount" style="font-size:13px">0 of 7 days</strong></div><div class="progress-track"><span id="weekProgress" style="width:0%"></span></div></div>
+ <div class="quick-grid">
+  <div class="quick"><div class="qtop">CALORIE TARGET <span>◉</span></div><strong>2,200</strong><em>kcal / day</em></div>
+  <div class="quick"><div class="qtop">PROTEIN TARGET <span>✦</span></div><strong>180g</strong><em>daily goal</em></div>
+ </div>
+ <div class="section-head"><div><h2>Today's focus</h2><p>Keep the basics consistent</p></div></div>
+ <div class="card"><div class="row"><div><b>Move after meals</b><div class="small">10–15 minute walk after one or more meals</div></div><span class="pill lime">DAILY</span></div><div class="progress-track"><span style="width:45%"></span></div><div class="small">Small actions add up over 12 weeks.</div></div>
+ <div class="section-head"><div><h2>Daily habits</h2><p>Small wins that support your training</p></div></div>
+ <div class="card" id="homeHabits"></div>
 </section>
-<section id="schedule" class="panel">
-<div class="card"><h2>12-week training calendar</h2><p class="small">Choose a week to see the full weekly split. The structure stays consistent while effort and cardio progress gradually.</p><select id="scheduleWeek"></select><div id="weeklySchedule"></div></div>
-<div class="card"><h2>Progression guide</h2><p><b>Weeks 1–4 · Build the base</b><br>Use manageable loads, 10–15 reps on most movements, learn technique and establish consistency.</p><p><b>Weeks 5–8 · Progressive overload</b><br>Use challenging but controlled loads. Main lifts generally 8–12 reps; accessories 10–15. Add weight or reps gradually.</p><p><b>Weeks 9–12 · Consolidate</b><br>Keep compound lifts challenging, accessories controlled. Avoid adding intensity if recovery or joints are struggling.</p><p class="small">Keep 1–3 reps in reserve on most sets. Do not train every set to failure.</p></div>
+
+<section id="workout" class="screen">
+ <div class="section-head"><div><h2>Workout session</h2><p id="workoutDateLine">Week 1 · Monday</p></div><select id="workoutDaySelect" aria-label="Workout day" style="max-width:145px"></select></div>
+ <div class="hero-card"><div class="eyebrow" style="color:var(--lime)">SESSION OVERVIEW</div><h2 id="workoutTitle">Legs + calves</h2><p>Focus on controlled movement and quality reps. Leave 1–3 reps in reserve.</p><div class="row" style="margin-top:15px"><span class="pill lime" id="exerciseCount">6 EXERCISES</span><span class="pill">STRENGTH DAY</span></div></div>
+ <div class="timer-card"><div class="row"><span class="eyebrow" style="color:var(--lime)">TOTAL WORKOUT TIMER</span><span class="pill lime" id="stopwatchState">READY</span></div><div class="timer-number" id="stopwatch">00:00:00</div><div class="timer-actions"><button class="btn lime" id="stopwatchStart">Start</button><button class="btn dark" id="stopwatchPause">Pause</button><button class="btn dark" id="stopwatchFinish">Finish</button><button class="btn dark" id="stopwatchReset">Reset</button></div><p class="timer-label" id="stopwatchNote">Start when you begin your workout. Timer runs independently from rest intervals.</p></div>
+ <div class="card"><div class="row"><div><div class="eyebrow">REST BETWEEN SETS</div><h2 style="margin:4px 0">Rest timer</h2></div><span class="pill">INTERVAL</span></div><div class="timer-number" id="restTimer">01:30</div><div class="timer-actions"><button class="btn lime" id="restStart">Start</button><button class="btn dark" id="restPause">Pause</button><button class="btn dark" id="restReset">Reset</button></div><div class="timer-actions" style="margin-top:9px"><button class="btn dark rest-preset" data-sec="60">60 sec</button><button class="btn dark rest-preset" data-sec="90">90 sec</button><button class="btn dark rest-preset" data-sec="120">120 sec</button><button class="btn dark rest-preset" data-sec="180">3 min</button></div></div>
+ <div class="section-head"><div><h2>Exercise list</h2><p>Tick off each movement as you complete it</p></div><span class="pill lime" id="workoutDonePill">0 DONE</span></div>
+ <div class="card" id="exerciseList"></div>
 </section>
-<section id="nutrition" class="panel">
-<div class="card"><h2>Starting nutrition targets</h2><div class="two"><div><div class="small">Calories (provisional)</div><div class="metric">2,200</div><div class="small">kcal/day starting estimate</div></div><div><div class="small">Protein (provisional)</div><div class="metric">180g</div><div class="small">daily target</div></div></div><p class="small">This is an initial estimate, not a medical prescription. It needs adjustment once sex, daily activity and medication status are confirmed. Track your 7-day average weight and adjust slowly.</p><h3>Simple plate guide</h3><p>½ plate non-starchy vegetables • ¼ lean protein • ¼ high-fiber carbohydrate. Prefer beans, lentils, oats, quinoa and whole grains; choose unsweetened drinks.</p></div>
-<div class="card"><h2>Example day of meals</h2>
-<div class="meal"><strong>Breakfast · Overnight oats</strong>40g rolled oats, 30g whey, 200ml unsweetened soy milk, 10g chia, 10g hemp hearts, 60g berries.</div>
-<div class="meal"><strong>Snack</strong>200g plain Greek yogurt and 15g almonds.</div>
-<div class="meal"><strong>Lunch · Chicken quinoa bowl</strong>150g cooked chicken, 120g cooked quinoa, broccoli/spinach and 1 tsp olive oil.</div>
-<div class="meal"><strong>Snack</strong>Small apple and one boiled egg; add Greek yogurt if needed to meet protein.</div>
-<div class="meal"><strong>Dinner</strong>150g salmon, 150g sweet potato and 200g broccoli/asparagus.</div>
-<div class="meal"><strong>Optional evening protein</strong>150g cottage cheese with a few berries, if hungry or short on protein.</div>
-<p class="small">Weights for meat, fish and grains are cooked; oats are dry. Portions and calories vary by brand and preparation.</p></div>
-<div class="card"><h2>Easy meal rotations</h2><p><b>Lunches:</b> chicken + quinoa + broccoli; turkey + brown rice + vegetables; tofu + quinoa + spinach; chickpeas + tofu + vegetables.</p><p><b>Dinners:</b> salmon + sweet potato + greens; chicken + cauliflower rice + lentils; white fish + brown rice + broccoli; turkey + roasted vegetables + chickpeas.</p><p class="small">No red meat is included. Aim for 30–35g fiber daily, increasing gradually, and drink water regularly.</p></div>
-<div class="card"><h2>Supplements</h2><p><b>Creatine monohydrate:</b> 3–5g daily, including rest days. Timing is flexible; no loading phase is needed.</p><p><b>Whey protein:</b> 25–30g when convenient to help reach your daily protein target.</p><p><b>BCAAs:</b> usually unnecessary when daily protein comes from complete sources such as whey, dairy, eggs, fish, poultry, tofu or soy.</p><p class="small">Check with your clinician before starting supplements if you have kidney disease or take medicines that affect kidney function. Supplements do not treat prediabetes.</p></div>
+
+<section id="schedule" class="screen">
+ <div class="section-head"><div><h2>12-week schedule</h2><p>Your training roadmap</p></div></div>
+ <div class="card"><label>Training week<select id="scheduleWeek"></select></label><div id="scheduleList"></div></div>
+ <div class="card"><div class="eyebrow">PROGRAM PHASES</div><div class="list-row"><b>Weeks 1–4 · Build the base</b><div class="small">Technique, consistency and manageable loads.</div></div><div class="list-row"><b>Weeks 5–8 · Progressive overload</b><div class="small">Gradually add reps or resistance while maintaining form.</div></div><div class="list-row"><b>Weeks 9–12 · Consolidate</b><div class="small">Keep training challenging and recovery a priority.</div></div></div>
 </section>
-<section id="progress" class="panel">
-<div class="card"><h2>Progress check-in</h2><p class="small">Record once weekly under similar conditions, ideally in the morning.</p><div class="two"><label>Current weight (lb)<input id="weight" type="number" inputmode="decimal" placeholder="185"></label><label>Waist (in)<input id="waist" type="number" inputmode="decimal" placeholder="Optional"></label></div><div style="margin-top:12px"><label>Week<select id="logWeek"></select></label></div><button class="primary" id="saveLog" style="margin-top:12px">Save check-in</button><div id="logStatus" class="small" style="margin-top:8px"></div></div>
-<div class="card"><h2>Your check-in history</h2><div id="history" class="small">No check-ins saved yet.</div></div>
-<div class="card"><h2>12-week goal</h2><p>For a starting weight of 185 lb, a gradual 5–7% reduction is about 9–13 lb over time. A sensible pace is roughly 0.5–1 lb per week; muscle retention, energy and consistency matter more than rapid loss.</p></div>
+
+<section id="nutrition" class="screen">
+ <div class="section-head"><div><h2>Nutrition</h2><p>Fuel training and support recovery</p></div></div>
+ <div class="card"><div class="eyebrow">DAILY TARGETS · STARTING ESTIMATES</div><div class="macro-grid" style="margin-top:12px"><div class="macro"><strong>2,200</strong><span>CALORIES</span></div><div class="macro"><strong>180g</strong><span>PROTEIN</span></div><div class="macro"><strong>30–35g</strong><span>FIBER</span></div></div><p class="small" style="margin-bottom:0">Starting estimates, not medical prescriptions. Adjust based on progress, activity and clinician guidance.</p></div>
+ <div class="card"><h2>Example day of meals</h2><div class="meal"><strong>Breakfast · Overnight oats</strong><p>40g oats, 30g whey, 200ml unsweetened soy milk, 10g chia, 10g hemp hearts and 60g berries.</p></div><div class="meal"><strong>Snack · Greek yogurt</strong><p>200g plain Greek yogurt and 15g almonds.</p></div><div class="meal"><strong>Lunch · Chicken quinoa bowl</strong><p>150g cooked chicken, 120g cooked quinoa, broccoli or spinach and 1 tsp olive oil.</p></div><div class="meal"><strong>Snack</strong><p>Small apple and one boiled egg.</p></div><div class="meal"><strong>Dinner · Salmon plate</strong><p>150g salmon, 150g sweet potato and 200g broccoli or asparagus.</p></div><div class="meal"><strong>Optional evening protein</strong><p>150g cottage cheese with a few berries, if hungry or short on protein.</p></div></div>
+ <div class="card"><h2>Supplement notes</h2><div class="list-row"><b>Creatine monohydrate</b><div class="small">3–5g daily if appropriate; timing is flexible.</div></div><div class="list-row"><b>Whey protein</b><div class="small">25–30g when convenient to help meet your protein target.</div></div><div class="list-row"><b>BCAAs</b><div class="small">Usually unnecessary when daily protein comes from complete sources.</div></div><p class="small">Check with your clinician before supplements if you have kidney disease or take medicines affecting kidney function.</p></div>
 </section>
-<footer>Personal training companion · Keep your clinician informed about your prediabetes and exercise plan.</footer>
+
+<section id="progress" class="screen">
+ <div class="section-head"><div><h2>Your progress</h2><p>Consistency is the real transformation</p></div></div>
+ <div class="card"><div class="eyebrow">WEEKLY CHECK-IN</div><div class="two" style="margin-top:12px"><label>Weight (lb)<input id="weightInput" type="number" step=".1" placeholder="185"></label><label>Waist (in)<input id="waistInput" type="number" step=".1" placeholder="Optional"></label></div><label style="margin-top:10px">Week<select id="logWeek"></select></label><button class="btn lime full" id="saveCheckin" style="margin-top:13px">SAVE CHECK-IN</button><p class="small" id="checkinStatus"></p></div>
+ <div class="card"><div class="row"><div><div class="eyebrow">WEIGHT TREND</div><h2 style="margin:4px 0">Check-in history</h2></div><span class="pill">12 WEEKS</span></div><div id="weightChart" class="chart"></div><div id="historyList" class="small">No check-ins saved yet.</div></div>
+ <div class="card"><div class="eyebrow">ACTIVITY OVERVIEW</div><h2 style="margin:4px 0 10px">12-week completion</h2><div id="activitySummary" class="small"></div><div id="activityBars"></div></div>
+</section>
 </main>
+<nav class="bottom-nav" aria-label="Main navigation">
+ <button class="nav-item active" data-screen="home"><span class="nav-icon">◉</span>HOME</button>
+ <button class="nav-item" data-screen="workout"><span class="nav-icon">▣</span>WORKOUT</button>
+ <button class="nav-item" data-screen="schedule"><span class="nav-icon">▦</span>SCHEDULE</button>
+ <button class="nav-item" data-screen="nutrition"><span class="nav-icon">◈</span>NUTRITION</button>
+ <button class="nav-item" data-screen="progress"><span class="nav-icon">⌁</span>PROGRESS</button>
+</nav>
 <script>
 const split=[
 {name:"Monday",type:"Legs + calves",ex:["Leg press — 4 × 10–12","Squat or goblet squat — 3 × 8–10","Romanian deadlift — 3 × 10–12","Leg extension — 3 × 12–15","Lying leg curl — 3 × 12","Calf raises — 4 × 15"]},
@@ -456,254 +110,38 @@ const split=[
 ];
 const cardio=[120,135,150,150,165,180,180,180,180,180,180,180];
 const habits=["Protein with each main meal","10–15 minute walk after one or more meals","Drink water regularly","Sleep routine: aim for 7–9 hours","Take creatine 3–5g (if using)"];
-let selectedWeek=1, selectedDay=0;
-const $=id=>document.getElementById(id);
-const key=(w,d)=>`w${w}d${d}`;
-function load(){try{return JSON.parse(localStorage.getItem("fitplan_v1")||"{}")}catch(e){return {}}}
-function save(data){localStorage.setItem("fitplan_v1",JSON.stringify(data))}
-function tasksFor(w,d){let ex=split[d].ex.slice();if(d===5)ex[0]=`Cardio — ${cardio[w-1]} min weekly target (split across sessions)`;return ex}
-function initSelect(id){for(let i=1;i<=12;i++){let o=document.createElement("option");o.value=i;o.textContent=`Week ${i}`;$(id).append(o)}}
-function renderToday(){
- $("todayWeek").value=selectedWeek;$("todayHeading").textContent=`Week ${selectedWeek} · ${split[selectedDay].name}`;$("todayType").textContent=split[selectedDay].type;
- $("weekButtons").innerHTML="";split.forEach((d,i)=>{let b=document.createElement("button");b.className="weekbtn"+(i===selectedDay?" active":"");b.textContent=d.name.slice(0,3);b.onclick=()=>{selectedDay=i;renderToday()};$("weekButtons").append(b)});
- let data=load(),done=data[key(selectedWeek,selectedDay)]||{};let tasks=tasksFor(selectedWeek,selectedDay);$("todayExercises").innerHTML="";
- tasks.forEach((t,i)=>addCheck($("todayExercises"),t,!!done["e"+i],v=>{let x=load();x[key(selectedWeek,selectedDay)]??={};x[key(selectedWeek,selectedDay)]["e"+i]=v;save(x);renderToday()}));
- $("habits").innerHTML="";habits.forEach((t,i)=>addCheck($("habits"),t,!!done["h"+i],v=>{let x=load();x[key(selectedWeek,selectedDay)]??={};x[key(selectedWeek,selectedDay)]["h"+i]=v;save(x);renderToday()}));
- let total=tasks.length+habits.length,completed=[...tasks.map((_,i)=>done["e"+i]),...habits.map((_,i)=>done["h"+i])].filter(Boolean).length;
- $("dailyProgress").style.width=(completed/total*100)+"%";$("progressText").textContent=`${completed} of ${total} tasks complete`;
-}
-function addCheck(parent,label,checked,onchange){let div=document.createElement("div");div.className="exercise"+(checked?" done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.onchange=()=>onchange(cb.checked);let l=document.createElement("label");l.textContent=label;div.append(cb,l);parent.append(div)}
-function renderSchedule(){let w=+$("scheduleWeek").value||1;$("weeklySchedule").innerHTML="";split.forEach((d,i)=>{let div=document.createElement("div");div.className="day";let title=document.createElement("div");title.className="row";title.innerHTML=`<span class="daytitle">${d.name}</span><span class="tag">${d.type}</span>`;div.append(title);let ul=document.createElement("div");tasksFor(w,i).forEach(t=>{let p=document.createElement("div");p.className="small";p.style.padding="4px 0";p.textContent="• "+t;ul.append(p)});div.append(ul);$("weeklySchedule").append(div)});let p=document.createElement("p");p.className="small";p.textContent=`Cardio target: approximately ${cardio[w-1]} minutes this week. Accumulate it in manageable sessions; brisk walking counts.`;$("weeklySchedule").append(p)}
-function renderHistory(){let logs=load().logs||{};let entries=Object.keys(logs).sort((a,b)=>+a-+b);$("history").innerHTML=entries.length?entries.map(w=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Week ${w}</b><span>${logs[w].weight||"—"} lb · waist ${logs[w].waist||"—"} in</span></div>`).join(""):"No check-ins saved yet."}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")});
-["todayWeek","scheduleWeek","logWeek"].forEach(initSelect);
-$("todayWeek").onchange=()=>{selectedWeek=+$("todayWeek").value;renderToday()};
+const $=id=>document.getElementById(id), storageKey="fitplan_v1";
+let selectedWeek=1,selectedDay=0,watchElapsed=0,watchInterval=null,watchDone=false,restRemaining=90,restInterval=null;
+function load(){try{return JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){return {}}}
+function save(d){localStorage.setItem(storageKey,JSON.stringify(d))}
+function dayKey(w,d){return `w${w}d${d}`}
+function tasksFor(w,d){let a=split[d].ex.slice();if(d===5)a[0]=`Cardio — ${cardio[w-1]} min weekly target (split across sessions)`;return a}
+function dayData(w,d){return load()[dayKey(w,d)]||{}}
+function completedCount(w,d){let x=dayData(w,d),n=tasksFor(w,d).filter((_,i)=>x["e"+i]).length;return n}
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));if(id==="progress")renderProgress();if(id==="workout")renderWorkout();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.screen)));
+$("themeToggle").onclick=()=>{document.documentElement.classList.toggle("light");localStorage.setItem("fitplan_theme",document.documentElement.classList.contains("light")?"light":"dark");$("themeToggle").textContent=document.documentElement.classList.contains("light")?"☾":"☼"};
+if(localStorage.getItem("fitplan_theme")==="light"){document.documentElement.classList.add("light");$("themeToggle").textContent="☾"}
+function renderHome(){let data=dayData(selectedWeek,selectedDay),tasks=tasksFor(selectedWeek,selectedDay),done=tasks.filter((_,i)=>data["e"+i]).length,pct=Math.round(done/tasks.length*100);$("homeWorkoutName").textContent=split[selectedDay].type;$("homeWeekPill").textContent="WEEK "+selectedWeek;$("homePercent").textContent=pct+"%";$("homeDone").textContent=done+"/"+tasks.length;$("homeRing").style.strokeDashoffset=314-(314*pct/100);$("homeDuration").textContent=selectedDay===2||selectedDay===6?"30m":"60m";let strip="",daysDone=0;split.forEach((d,i)=>{let n=completedCount(selectedWeek,i),total=tasksFor(selectedWeek,i).length,finished=n===total;if(finished)daysDone++;strip+=`<div class="day-chip ${i===selectedDay?"active":""}" data-day="${i}"><strong>${d.name.slice(0,3)}</strong>${d.type==="Rest"?"REST":d.type.split(" ")[0]}${finished?'<i class="mini-dot"></i>':""}</div>`});$("homeWeekStrip").innerHTML=strip;$("homeWeekStrip").querySelectorAll("[data-day]").forEach(el=>el.onclick=()=>{selectedDay=+el.dataset.day;renderHome()});let weekPct=Math.round(daysDone/7*100);$("weekProgress").style.width=weekPct+"%";$("weekCount").textContent=daysDone+" of 7 days";$("weekProgressPill").textContent=weekPct+"% done";$("homeStreak").textContent=daysDone;let habitData=dayData(selectedWeek,selectedDay);$("homeHabits").innerHTML=habits.map((h,i)=>`<div class="row list-row"><span style="font-size:13px">${h}</span><button class="check ${habitData["h"+i]?"done":""}" data-habit="${i}">${habitData["h"+i]?"✓":""}</button></div>`).join("");$("homeHabits").querySelectorAll("[data-habit]").forEach(b=>b.onclick=()=>{let x=load();x[dayKey(selectedWeek,selectedDay)]??={};let k="h"+b.dataset.habit;x[dayKey(selectedWeek,selectedDay)][k]=!x[dayKey(selectedWeek,selectedDay)][k];save(x);renderHome()})}
+function renderWorkout(){let day=split[selectedDay],tasks=tasksFor(selectedWeek,selectedDay),data=dayData(selectedWeek,selectedDay);$("workoutDaySelect").value=selectedDay;$("workoutDateLine").textContent=`Week ${selectedWeek} · ${day.name}`;$("workoutTitle").textContent=day.type;$("exerciseCount").textContent=tasks.length+" EXERCISES";let done=tasks.filter((_,i)=>data["e"+i]).length;$("workoutDonePill").textContent=done+" DONE";$("exerciseList").innerHTML=tasks.map((t,i)=>{let log=(load().exerciseLogs||{})[`w${selectedWeek}d${selectedDay}e${i}`]||{};return `<div class="exercise-card"><div class="exercise-thumb">${["◉","▣","◈","◆","◌","✦"][i%6]}</div><div><div class="exercise-name">${t}</div><div class="exercise-meta">${log.weight?log.weight+" lb · ":""}${log.reps?log.reps+" reps · ":""}<a style="color:var(--lime);text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+" exercise demonstration")}">Watch demo ↗</a></div><div style="display:flex;gap:6px;margin-top:7px"><input aria-label="Weight in pounds" data-log="weight" data-index="${i}" type="number" step=".5" placeholder="Weight lb" value="${log.weight||""}" style="width:85px;padding:6px;font-size:11px"><input aria-label="Reps" data-log="reps" data-index="${i}" type="number" placeholder="Reps" value="${log.reps||""}" style="width:65px;padding:6px;font-size:11px"></div></div><button class="check ${data["e"+i]?"done":""}" data-check="${i}">${data["e"+i]?"✓":""}</button></div>`}).join("");$("exerciseList").querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{let d=load();d[dayKey(selectedWeek,selectedDay)]??={};let k="e"+b.dataset.check;d[dayKey(selectedWeek,selectedDay)][k]=!d[dayKey(selectedWeek,selectedDay)][k];save(d);renderWorkout();renderHome()});$("exerciseList").querySelectorAll("[data-log]").forEach(inp=>inp.onchange=()=>{let d=load();d.exerciseLogs??={};let k=`w${selectedWeek}d${selectedDay}e${inp.dataset.index}`;d.exerciseLogs[k]??={};d.exerciseLogs[k][inp.dataset.log]=inp.value;save(d)})}
+function renderSchedule(){let w=+$("scheduleWeek").value||1;$("scheduleList").innerHTML=split.map((d,i)=>{let tasks=tasksFor(w,i),done=completedCount(w,i),pct=Math.round(done/tasks.length*100);return `<div class="list-row"><div class="row"><b>${d.name}</b><span class="pill ${pct===100?"lime":""}">${d.type}</span></div><div class="small" style="margin:5px 0">${tasks.length} planned items · ${done} completed</div><div class="progress-track"><span style="width:${pct}%"></span></div></div>`}).join("")}
+function renderProgress(){let d=load(),logs=d.logs||{},weeks=Object.keys(logs).sort((a,b)=>+a-+b),weights=weeks.map(w=>Number(logs[w].weight)).filter(Number.isFinite),max=Math.max(...weights,190),min=Math.min(...weights,150);$("weightChart").innerHTML=weights.length?weeks.map(w=>{let v=Number(logs[w].weight);let h=Number.isFinite(v)?Math.max(8,((v-min)/(Math.max(1,max-min))*75)+20):5;return `<div class="chart-col"><b style="font-size:10px">${v||"—"}</b><div class="chart-bar" style="height:${h}%"></div><span>W${w}</span></div>`}).join(""):"<span class='small'>Add weekly check-ins to see your trend.</span>";$("historyList").innerHTML=weeks.length?weeks.map(w=>`<div class="list-row row"><b>Week ${w}</b><span>${logs[w].weight||"—"} lb · waist ${logs[w].waist||"—"} in</span></div>`).join(""):"No check-ins saved yet.";let all=0,done=0,bars="";for(let w=1;w<=12;w++){let c=0,n=0;for(let day=0;day<7;day++){let t=tasksFor(w,day),x=d[dayKey(w,day)]||{};n+=t.length+habits.length; t.forEach((_,i)=>{if(x["e"+i])c++});habits.forEach((_,i)=>{if(x["h"+i])c++})}all+=n;done+=c;bars+=`<div class="row small" style="margin-top:9px"><span style="width:48px">Week ${w}</span><div class="progress-track" style="flex:1"><span style="width:${Math.round(c/n*100)}%"></span></div><b style="width:34px;text-align:right">${Math.round(c/n*100)}%</b></div>`}$("activitySummary").textContent=`${done} of ${all} exercise items completed · ${Math.round(done/all*100)}% overall`;$("activityBars").innerHTML=bars}
+function updateWatch(){let h=Math.floor(watchElapsed/3600),m=Math.floor(watchElapsed%3600/60),s=watchElapsed%60;$("stopwatch").textContent=[h,m,s].map(v=>String(v).padStart(2,"0")).join(":")}
+$("stopwatchStart").onclick=()=>{if(watchInterval||watchDone)return;$("stopwatchState").textContent="IN PROGRESS";$("stopwatchNote").textContent="Workout timer is running." ;watchInterval=setInterval(()=>{watchElapsed++;updateWatch()},1000)};
+$("stopwatchPause").onclick=()=>{clearInterval(watchInterval);watchInterval=null;$("stopwatchState").textContent="PAUSED";$("stopwatchNote").textContent="Timer paused. Resume when ready."};
+$("stopwatchFinish").onclick=()=>{clearInterval(watchInterval);watchInterval=null;watchDone=true;$("stopwatchState").textContent="FINISHED";$("stopwatchNote").textContent="Session finished · "+$("stopwatch").textContent};
+$("stopwatchReset").onclick=()=>{clearInterval(watchInterval);watchInterval=null;watchElapsed=0;watchDone=false;updateWatch();$("stopwatchState").textContent="READY";$("stopwatchNote").textContent="Start when you begin your workout."};
+function updateRest(){let m=Math.floor(restRemaining/60),s=restRemaining%60;$("restTimer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+$("restStart").onclick=()=>{if(restInterval)return;restInterval=setInterval(()=>{restRemaining--;updateRest();if(restRemaining<=0){clearInterval(restInterval);restInterval=null;$("restTimer").textContent="DONE";try{navigator.vibrate?.([180,100,180])}catch(e){}}},1000)};
+$("restPause").onclick=()=>{clearInterval(restInterval);restInterval=null};
+$("restReset").onclick=()=>{clearInterval(restInterval);restInterval=null;restRemaining=90;updateRest()};
+document.querySelectorAll(".rest-preset").forEach(b=>b.onclick=()=>{clearInterval(restInterval);restInterval=null;restRemaining=+b.dataset.sec;updateRest()});
+$("workoutDaySelect").onchange=()=>{selectedDay=+$("workoutDaySelect").value;renderWorkout();renderHome()};
 $("scheduleWeek").onchange=renderSchedule;
-$("saveLog").onclick=()=>{let x=load();x.logs??={};x.logs[$("logWeek").value]={weight:$("weight").value,waist:$("waist").value};save(x);$("logStatus").textContent="Check-in saved on this device.";renderHistory()};
-renderToday();renderSchedule();renderHistory();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-
-/* ===== FITNESS APP UPGRADES ===== */
-(function () {
-  const style = document.createElement("style");
-  style.textContent = `
-    .upgrade-box{background:#f8faf8;border:1px solid #e2e8e2;
-      border-radius:12px;padding:12px;margin:10px 0}
-    .upgrade-box input{width:85px;margin:4px}
-    .exercise-tools{display:flex;gap:8px;flex-wrap:wrap;
-      align-items:center;margin:6px 0 10px 28px}
-    .exercise-tools a{font-size:12px;color:#1f684b}
-    .exercise-tools input{width:76px;padding:6px;font-size:13px}
-    .timer-display{font-size:32px;font-weight:800;margin:10px 0}
-    .chart-row{display:grid;grid-template-columns:55px 1fr 35px;
-      gap:8px;align-items:center;margin:9px 0;font-size:12px}
-    .chart-bar{height:13px;background:#e5ece6;border-radius:10px;overflow:hidden}
-    .chart-bar div{height:100%;background:#1f684b;border-radius:10px}
-  `;
-  document.head.appendChild(style);
-
-  // Timer interface
-  const sessionCard = document.querySelector("#todayExercises").parentElement;
-  const timerBox = document.createElement("div");
-  timerBox.className = "upgrade-box";
-  timerBox.innerHTML = `
-    <b>Workout / Rest Timer</b>
-    <div class="timer-display" id="fitTimer">01:30</div>
-    <div>
-      <button class="primary" id="fitStart">Start</button>
-      <button class="secondary" id="fitPause">Pause</button>
-      <button class="secondary" id="fitReset">Reset</button>
-    </div>
-    <p class="small">Choose a timer duration:</p>
-    <button class="secondary" data-seconds="60">60 sec</button>
-    <button class="secondary" data-seconds="90">90 sec</button>
-    <button class="secondary" data-seconds="120">120 sec</button>
-    <button class="secondary" data-seconds="180">3 min</button>
-  `;
-  sessionCard.appendChild(timerBox);
-
-  let remaining = 90;
-  let timerInterval = null;
-
-  function showTimer() {
-    const m = Math.floor(remaining / 60);
-    const s = remaining % 60;
-    document.getElementById("fitTimer").textContent =
-      String(m).padStart(2, "0") + ":" +
-      String(s).padStart(2, "0");
-  }
-
-  document.getElementById("fitStart").onclick = function () {
-    if (timerInterval) return;
-    timerInterval = setInterval(function () {
-      remaining--;
-      showTimer();
-      if (remaining <= 0) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        document.getElementById("fitTimer").textContent = "DONE!";
-        try { navigator.vibrate?.([200, 100, 200]); } catch(e) {}
-      }
-    }, 1000);
-  };
-
-  document.getElementById("fitPause").onclick = function () {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  };
-
-  document.getElementById("fitReset").onclick = function () {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    remaining = 90;
-    showTimer();
-  };
-
-  timerBox.querySelectorAll("[data-seconds]").forEach(function (b) {
-    b.onclick = function () {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      remaining = Number(b.dataset.seconds);
-      showTimer();
-    };
-  });
-
-  // Preserve the original renderer and add exercise tools
-  const originalRenderToday = renderToday;
-
-  renderToday = function () {
-    originalRenderToday();
-
-    const saved = load();
-    saved.exerciseLogs = saved.exerciseLogs || {};
-
-    document.querySelectorAll("#todayExercises .exercise")
-      .forEach(function (item, index) {
-        const label = item.querySelector("label");
-        if (!label) return;
-
-        const exerciseName = label.textContent;
-        const logKey = `w${selectedWeek}d${selectedDay}e${index}`;
-        const previous = saved.exerciseLogs[logKey] || {};
-
-        const tools = document.createElement("div");
-        tools.className = "exercise-tools";
-
-        const link = document.createElement("a");
-        link.href = "https://www.youtube.com/results?search_query=" +
-          encodeURIComponent(exerciseName + " exercise demonstration");
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "▶ Watch demonstration";
-
-        const weight = document.createElement("input");
-        weight.type = "number";
-        weight.step = "0.5";
-        weight.placeholder = "Weight lb";
-        weight.value = previous.weight || "";
-
-        const reps = document.createElement("input");
-        reps.type = "number";
-        reps.placeholder = "Reps";
-        reps.value = previous.reps || "";
-
-        const status = document.createElement("span");
-        status.className = "small";
-
-        function saveExercise() {
-          const data = load();
-          data.exerciseLogs = data.exerciseLogs || {};
-          data.exerciseLogs[logKey] = {
-            weight: weight.value,
-            reps: reps.value
-          };
-          save(data);
-          status.textContent = "Saved";
-        }
-
-        weight.onchange = saveExercise;
-        reps.onchange = saveExercise;
-
-        tools.append(link, weight, reps, status);
-        item.appendChild(tools);
-      });
-  };
-
-  // Weekly completion dashboard
-  const progressSection = document.getElementById("progress");
-  const dashboard = document.createElement("div");
-  dashboard.className = "card";
-  dashboard.innerHTML = `
-    <h2>12-Week Activity Dashboard</h2>
-    <p class="small">Completed workout and habit tasks by week.</p>
-    <div id="weeklyChart"></div>
-    <div id="weeklySummary" class="small"></div>
-  `;
-  progressSection.insertBefore(dashboard, progressSection.children[1]);
-
-  function renderDashboard() {
-    const data = load();
-    const chart = document.getElementById("weeklyChart");
-    let totalDone = 0;
-    let totalTasks = 0;
-    let html = "";
-
-    for (let w = 1; w <= 12; w++) {
-      let done = 0;
-      let count = 0;
-
-      for (let d = 0; d < 7; d++) {
-        const day = data[key(w, d)] || {};
-        const tasks = tasksFor(w, d);
-        count += tasks.length + habits.length;
-
-        tasks.forEach((_, i) => {
-          if (day["e" + i]) done++;
-        });
-
-        habits.forEach((_, i) => {
-          if (day["h" + i]) done++;
-        });
-      }
-
-      totalDone += done;
-      totalTasks += count;
-
-      const percent = Math.round(done / count * 100);
-
-      html += `
-        <div class="chart-row">
-          <span>Week ${w}</span>
-          <div class="chart-bar">
-            <div style="width:${percent}%"></div>
-          </div>
-          <b>${percent}%</b>
-        </div>
-      `;
-    }
-
-    chart.innerHTML = html;
-
-    const average = totalTasks
-      ? Math.round(totalDone / totalTasks * 100)
-      : 0;
-
-    document.getElementById("weeklySummary").textContent =
-      `${totalDone} of ${totalTasks} tasks completed · ` +
-      `${average}% overall completion`;
-  }
-
-  // Refresh dashboard when Progress is opened
-  document.querySelectorAll(".tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      if (tab.dataset.tab === "progress") renderDashboard();
-    });
-  });
-
-  // Refresh today's exercise tools
-  renderToday();
-  renderDashboard();
-})();
-
+$("saveCheckin").onclick=()=>{let d=load();d.logs??={};d.logs[$("logWeek").value]={weight:$("weightInput").value,waist:$("waistInput").value};save(d);$("checkinStatus").textContent="Check-in saved on this device.";renderProgress()};
+function initSelect(id){for(let i=1;i<=12;i++){let o=document.createElement("option");o.value=i;o.textContent="Week "+i;$(id).append(o)}}
+initSelect("scheduleWeek");initSelect("logWeek");split.forEach((d,i)=>{let o=document.createElement("option");o.value=i;o.textContent=d.name; $("workoutDaySelect").append(o)});
+renderHome();renderWorkout();renderSchedule();renderProgress();updateWatch();updateRest();
 </script>
-</body></html>
+</body>
+</html>
