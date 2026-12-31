@@ -1,10 +1,27 @@
+
 {
-  "name": "12-Week Fit Plan",
-  "short_name": "Fit Plan",
-  "start_url": "./index.html",
+  "id": "./",
+  "name": "Forge12 — 12-Week Fitness",
+  "short_name": "Forge12",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f2",
-  "theme_color": "#15251f",
-  "description": "12-week fat-loss and muscle-preservation training companion",
-  "icons": []
+  "orientation": "portrait",
+  "background_color": "#0d100d",
+  "theme_color": "#10120f",
+  "description": "A 12-week strength, conditioning, nutrition and progress companion.",
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
