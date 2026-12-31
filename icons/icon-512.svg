@@ -1,0 +1,8 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#10120f"/>
+<rect x="32" y="32" width="448" height="448" rx="92" fill="#171d15" stroke="#3b4b2c" stroke-width="8"/>
+<path d="M118 135h276v54H291v188h-70V189H118z" fill="#c6ff00"/>
+<path d="M124 303h90v56h-90zM124 359h56v45h-56z" fill="#c6ff00"/>
+<text x="256" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="900" letter-spacing="7" fill="#f4f7f0">FORGE12</text>
+</svg>
