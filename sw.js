@@ -1,10 +1,12 @@
 
-const CACHE = "fit-plan-v2";
+const CACHE = "forge12-v3";
 
 const APP_FILES = [
   "./",
   "./index.html",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./icons/icon-192.svg",
+  "./icons/icon-512.svg"
 ];
 
 self.addEventListener("install", event => {
@@ -20,7 +22,11 @@ self.addEventListener("activate", event => {
     caches.keys()
       .then(names => Promise.all(
         names
-          .filter(name => name.startsWith("fit-plan-") && name !== CACHE)
+          .filter(name =>
+            (name.startsWith("fit-plan-") ||
+             name.startsWith("forge12-")) &&
+            name !== CACHE
+          )
           .map(name => caches.delete(name))
       ))
       .then(() => self.clients.claim())
@@ -55,7 +61,7 @@ self.addEventListener("fetch", event => {
       if (cached) return cached;
 
       return fetch(request).then(response => {
-        if (response.ok) {
+        if (response && response.ok) {
           const copy = response.clone();
           caches.open(CACHE)
             .then(cache => cache.put(request, copy));
