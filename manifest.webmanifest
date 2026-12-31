@@ -1,8 +1,8 @@
 
 {
   "id": "./",
-  "name": "Forge12 — 12-Week Fitness",
-  "short_name": "Forge12",
+  "name": "Fitness Plan",
+  "short_name": "Fitness Plan",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
