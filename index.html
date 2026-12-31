@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10120f">
+ <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
 <meta name="description" content="Your personal 12-week strength and fitness plan.">
-<title>FIT / 12 — Training</title>
+<title>Forge12 — 12-Week Fitness</title>
 <style>
 :root{color-scheme:dark;--bg:#0d100d;--surface:#171b17;--surface2:#20251f;--ink:#f4f7f0;--muted:#929b8e;--line:#30382e;--lime:#c6ff00;--lime2:#a9dc00;--orange:#ff9b45;--red:#ff6262;--shadow:0 14px 35px #0005;--radius:22px}
 :root.light{color-scheme:light;--bg:#f3f5ef;--surface:#fff;--surface2:#edf1e8;--ink:#171c14;--muted:#687263;--line:#dce3d5;--lime:#9acb00;--lime2:#7da800;--shadow:0 12px 30px #27351a12}
@@ -142,6 +144,14 @@ $("saveCheckin").onclick=()=>{let d=load();d.logs??={};d.logs[$("logWeek").value
 function initSelect(id){for(let i=1;i<=12;i++){let o=document.createElement("option");o.value=i;o.textContent="Week "+i;$(id).append(o)}}
 initSelect("scheduleWeek");initSelect("logWeek");split.forEach((d,i)=>{let o=document.createElement("option");o.value=i;o.textContent=d.name; $("workoutDaySelect").append(o)});
 renderHome();renderWorkout();renderSchedule();renderProgress();updateWatch();updateRest();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.warn("Service worker:", error));
+  });
+}
 </script>
 </body>
 </html>
