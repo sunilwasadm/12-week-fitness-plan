@@ -1,12 +1,12 @@
 
-const CACHE = "forge12-v3";
+const CACHE = "forge12-v4";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icons/icon-192.svg",
-  "./icons/icon-512.svg"
+  "./icons/fitness-plan-icon-192.png",
+  "./icons/fitness-plan-icon-512.png"
 ];
 
 self.addEventListener("install", event => {
